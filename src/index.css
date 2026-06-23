@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-light-bg text-gray-800 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  .dark body {
+    @apply bg-dark-bg text-gray-100;
+  }
+
+  /* Remove as setas dos inputs numéricos */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  /* Card padrão — glassmorphism leve no dark mode */
+  .pc-card {
+    @apply rounded-xl border border-light-border bg-light-card shadow-soft;
+  }
+  .dark .pc-card {
+    @apply border-dark-border shadow-card;
+    background-color: rgba(30, 30, 46, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Campo de formulário */
+  .pc-input {
+    @apply w-full rounded-xl border border-light-border bg-white px-3.5 py-2.5 text-sm
+      text-gray-900 placeholder-gray-400 transition
+      focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/30;
+  }
+  .dark .pc-input {
+    @apply border-dark-border bg-[#15151f] text-gray-100 placeholder-gray-500;
+  }
+
+  .pc-label {
+    @apply mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400;
+  }
+
+  /* Botões */
+  .pc-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .pc-btn-primary {
+    @apply pc-btn bg-brand-blue text-white hover:bg-blue-600 shadow-[0_4px_14px_rgba(59,130,246,0.35)];
+  }
+  .pc-btn-success {
+    @apply pc-btn bg-brand-green text-white hover:bg-emerald-600 shadow-[0_4px_14px_rgba(16,185,129,0.35)];
+  }
+  .pc-btn-ghost {
+    @apply pc-btn border border-light-border bg-transparent text-gray-700 hover:bg-gray-100
+      dark:border-dark-border dark:text-gray-200 dark:hover:bg-white/5;
+  }
+
+  .pc-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 140, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
