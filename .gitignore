@@ -1,0 +1,39 @@
+# Dependências
+node_modules
+.pnp
+.pnp.js
+
+# Variáveis de ambiente (NUNCA commitar chaves)
+.env
+.env.local
+.env.*.local
+
+# Supabase (artefatos locais da CLI)
+supabase/.temp
+supabase/.branches
+
+# Build
+dist
+dist-single
+PrecoCerto.html
+dist-ssr
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
