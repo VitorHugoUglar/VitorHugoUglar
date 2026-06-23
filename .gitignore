@@ -3,6 +3,15 @@ node_modules
 .pnp
 .pnp.js
 
+# Variáveis de ambiente (NUNCA commitar chaves)
+.env
+.env.local
+.env.*.local
+
+# Supabase (artefatos locais da CLI)
+supabase/.temp
+supabase/.branches
+
 # Build
 dist
 dist-single
