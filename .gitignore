@@ -5,6 +5,8 @@ node_modules
 
 # Build
 dist
+dist-single
+PrecoCerto.html
 dist-ssr
 *.local
 
